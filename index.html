@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f17">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>DOE Nation</title>
+<style>
+  :root { --bg:#0b0f17; --card:#111827; --card2:#0f1623; --border:#1f2a3a; --text:#e6edf6; --muted:#8b98ab; --cyan:#22d3ee; --emerald:#34d399; --warn:#fbbf24; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  body { min-height:100vh; padding-bottom:env(safe-area-inset-bottom); }
+  .wrap { max-width:520px; margin:0 auto; padding:18px 16px 28px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+  h1 { font-size:22px; margin:0; letter-spacing:-.01em; }
+  h1.brand { line-height:0; }
+  .brand-svg { width:190px; max-width:52vw; height:auto; display:block; overflow:visible; }
+  .brand-word { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-weight:800; font-size:42px; letter-spacing:-0.5px; }
+  .doe-word { fill:#22c55e; }
+  .nation-word { fill:url(#flagPattern); }
+  .nation-outline { fill:none; stroke:rgba(255,255,255,.35); stroke-width:.6; }
+  .thanks { margin:0 0 2px; line-height:1.1; display:flex; align-items:baseline; gap:7px; }
+  .thanks-small { font-size:12px; color:var(--muted); font-weight:500; letter-spacing:.01em; }
+  header { display:block; margin-bottom:10px; }
+  .accepts { margin:0 0 14px; font-size:15px; font-weight:600; color:var(--text); letter-spacing:.005em; }
+  .tip { margin:16px 0 12px; padding:12px; background:var(--card2); border:1px solid var(--border); border-radius:14px; text-align:left; }
+  .tip-title { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 0 8px; }
+  .tip-row { display:flex; gap:8px; }
+  .tip-btn { flex:1; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:10px 0; font-size:15px; font-weight:700; cursor:pointer; }
+  .tip-btn[aria-pressed="true"] { color:#04121a; background:linear-gradient(90deg,var(--cyan),var(--emerald)); border-color:transparent; }
+  .tip-summary { margin:9px 0 0; font-size:13.5px; font-weight:600; color:var(--emerald); min-height:1.2em; }
+  .tip-summary:empty { display:none; }
+  .brand-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .thanks { flex-wrap:nowrap; }
+  .sub { color:var(--muted); font-size:14px; margin:4px 0 0; }
+  .share { flex:none; background:transparent; color:var(--cyan); border:1px solid rgba(34,211,238,.4); border-radius:999px; padding:8px 12px; font-size:13px; font-weight:600; cursor:pointer; }
+  .share:active { background:rgba(34,211,238,.12); }
+  .pills { display:flex; gap:8px; overflow-x:auto; padding:2px 0 12px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .pills::-webkit-scrollbar { display:none; }
+  .pill { flex:none; border:1px solid var(--border); background:var(--card2); color:var(--muted); border-radius:999px; padding:9px 14px; font-size:14px; font-weight:600; cursor:pointer; }
+  .pill[aria-selected="true"] { color:#04121a; background:linear-gradient(90deg,var(--cyan),var(--emerald)); border-color:transparent; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:20px 16px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  .net-row { display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--emerald); box-shadow:0 0 10px var(--emerald); }
+  .net-name { font-size:18px; font-weight:700; }
+  .badge { font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--emerald); border:1px solid rgba(52,211,153,.45); border-radius:999px; padding:3px 8px; }
+  .network { color:var(--muted); font-size:14px; margin-top:4px; }
+  .tokens { display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:12px 0 16px; }
+  .tok { font-size:12px; font-weight:600; color:var(--cyan); background:rgba(34,211,238,.08); border:1px solid rgba(34,211,238,.25); border-radius:8px; padding:4px 9px; }
+  .qr { display:inline-block; background:#fff; padding:12px; border-radius:16px; line-height:0; }
+  .qr svg { width:min(240px,64vw); height:auto; display:block; shape-rendering:crispEdges; }
+  .addr { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:14px; word-break:break-all; background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:12px; margin:16px 0 10px; user-select:all; -webkit-user-select:all; }
+  .copy { width:100%; border:0; border-radius:14px; padding:14px; font-size:16px; font-weight:700; color:#04121a; background:linear-gradient(90deg,var(--cyan),var(--emerald)); cursor:pointer; }
+  .copy.done { background:var(--emerald); }
+  .warning { margin:14px 0 0; font-size:13px; line-height:1.45; color:var(--warn); background:rgba(251,191,36,.07); border:1px solid rgba(251,191,36,.22); border-radius:12px; padding:10px 12px; text-align:left; }
+  details { margin-top:16px; background:var(--card); border:1px solid var(--border); border-radius:16px; }
+  summary { cursor:pointer; padding:14px 16px; font-weight:600; font-size:15px; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"▾"; color:var(--muted); transition:transform .2s; }
+  details[open] summary::after { transform:rotate(180deg); }
+  .all { padding:0 12px 8px; }
+  .row { display:flex; align-items:center; gap:10px; padding:12px 4px; border-top:1px solid var(--border); }
+  .row-main { flex:1; min-width:0; text-align:left; }
+  .row-name { font-weight:600; font-size:14px; }
+  .row-net { color:var(--muted); font-size:12px; }
+  .row-addr { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; color:#c3cede; word-break:break-all; margin-top:3px; }
+  .mini { flex:none; background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:13px; font-weight:600; cursor:pointer; }
+  .mini.done { color:var(--emerald); border-color:rgba(52,211,153,.5); }
+  footer { color:var(--muted); font-size:12.5px; text-align:center; margin-top:22px; line-height:1.5; }
+  footer button { display:block; margin:10px auto 0; }
+  dialog { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:20px; padding:22px 18px; width:min(360px,92vw); text-align:center; }
+  dialog::backdrop { background:rgba(0,0,0,.7); }
+  dialog h2 { font-size:17px; margin:0 0 14px; }
+  dialog .url { font-family:ui-monospace,Menlo,monospace; font-size:13px; color:var(--cyan); word-break:break-all; margin:12px 0; }
+  dialog .close { width:100%; margin-top:6px; background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:12px; padding:11px; font-weight:600; cursor:pointer; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="thanks"><span class="thanks-small">Thank you for your</span></p>
+    <div class="brand-row">
+      <div>
+      <h1 class="brand" aria-label="DOE Nation">
+        <svg class="brand-svg" viewBox="0 0 222 50" role="img" aria-label="DOE Nation" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="flagPattern" patternUnits="userSpaceOnUse" x="84" y="1" width="124" height="50" viewBox="0 0 130 68" preserveAspectRatio="none"><rect x="0" y="0.00" width="130" height="5.28" fill="#B22234"/><rect x="0" y="5.23" width="130" height="5.28" fill="#FFFFFF"/><rect x="0" y="10.46" width="130" height="5.28" fill="#B22234"/><rect x="0" y="15.69" width="130" height="5.28" fill="#FFFFFF"/><rect x="0" y="20.92" width="130" height="5.28" fill="#B22234"/><rect x="0" y="26.15" width="130" height="5.28" fill="#FFFFFF"/><rect x="0" y="31.38" width="130" height="5.28" fill="#B22234"/><rect x="0" y="36.62" width="130" height="5.28" fill="#FFFFFF"/><rect x="0" y="41.85" width="130" height="5.28" fill="#B22234"/><rect x="0" y="47.08" width="130" height="5.28" fill="#FFFFFF"/><rect x="0" y="52.31" width="130" height="5.28" fill="#B22234"/><rect x="0" y="57.54" width="130" height="5.28" fill="#FFFFFF"/><rect x="0" y="62.77" width="130" height="5.28" fill="#B22234"/><rect x="0" y="0" width="52.00" height="36.62" fill="#3C3B6E"/><polygon points="4.33,2.11 4.68,3.18 5.81,3.18 4.90,3.84 5.24,4.92 4.33,4.25 3.42,4.92 3.77,3.84 2.86,3.18 3.99,3.18" fill="#ffffff"/><polygon points="13.00,2.11 13.35,3.18 14.47,3.18 13.56,3.84 13.91,4.92 13.00,4.25 12.09,4.92 12.44,3.84 11.53,3.18 12.65,3.18" fill="#ffffff"/><polygon points="21.67,2.11 22.01,3.18 23.14,3.18 22.23,3.84 22.58,4.92 21.67,4.25 20.76,4.92 21.10,3.84 20.19,3.18 21.32,3.18" fill="#ffffff"/><polygon points="30.33,2.11 30.68,3.18 31.81,3.18 30.90,3.84 31.24,4.92 30.33,4.25 29.42,4.92 29.77,3.84 28.86,3.18 29.99,3.18" fill="#ffffff"/><polygon points="39.00,2.11 39.35,3.18 40.47,3.18 39.56,3.84 39.91,4.92 39.00,4.25 38.09,4.92 38.44,3.84 37.53,3.18 38.65,3.18" fill="#ffffff"/><polygon points="47.67,2.11 48.01,3.18 49.14,3.18 48.23,3.84 48.58,4.92 47.67,4.25 46.76,4.92 47.10,3.84 46.19,3.18 47.32,3.18" fill="#ffffff"/><polygon points="8.67,9.43 9.01,10.51 10.14,10.51 9.23,11.17 9.58,12.24 8.67,11.58 7.76,12.24 8.10,11.17 7.19,10.51 8.32,10.51" fill="#ffffff"/><polygon points="17.33,9.43 17.68,10.51 18.81,10.51 17.90,11.17 18.24,12.24 17.33,11.58 16.42,12.24 16.77,11.17 15.86,10.51 16.99,10.51" fill="#ffffff"/><polygon points="26.00,9.43 26.35,10.51 27.47,10.51 26.56,11.17 26.91,12.24 26.00,11.58 25.09,12.24 25.44,11.17 24.53,10.51 25.65,10.51" fill="#ffffff"/><polygon points="34.67,9.43 35.01,10.51 36.14,10.51 35.23,11.17 35.58,12.24 34.67,11.58 33.76,12.24 34.10,11.17 33.19,10.51 34.32,10.51" fill="#ffffff"/><polygon points="43.33,9.43 43.68,10.51 44.81,10.51 43.90,11.17 44.24,12.24 43.33,11.58 42.42,12.24 42.77,11.17 41.86,10.51 42.99,10.51" fill="#ffffff"/><polygon points="4.33,16.76 4.68,17.83 5.81,17.83 4.90,18.49 5.24,19.56 4.33,18.90 3.42,19.56 3.77,18.49 2.86,17.83 3.99,17.83" fill="#ffffff"/><polygon points="13.00,16.76 13.35,17.83 14.47,17.83 13.56,18.49 13.91,19.56 13.00,18.90 12.09,19.56 12.44,18.49 11.53,17.83 12.65,17.83" fill="#ffffff"/><polygon points="21.67,16.76 22.01,17.83 23.14,17.83 22.23,18.49 22.58,19.56 21.67,18.90 20.76,19.56 21.10,18.49 20.19,17.83 21.32,17.83" fill="#ffffff"/><polygon points="30.33,16.76 30.68,17.83 31.81,17.83 30.90,18.49 31.24,19.56 30.33,18.90 29.42,19.56 29.77,18.49 28.86,17.83 29.99,17.83" fill="#ffffff"/><polygon points="39.00,16.76 39.35,17.83 40.47,17.83 39.56,18.49 39.91,19.56 39.00,18.90 38.09,19.56 38.44,18.49 37.53,17.83 38.65,17.83" fill="#ffffff"/><polygon points="47.67,16.76 48.01,17.83 49.14,17.83 48.23,18.49 48.58,19.56 47.67,18.90 46.76,19.56 47.10,18.49 46.19,17.83 47.32,17.83" fill="#ffffff"/><polygon points="8.67,24.08 9.01,25.15 10.14,25.15 9.23,25.81 9.58,26.88 8.67,26.22 7.76,26.88 8.10,25.81 7.19,25.15 8.32,25.15" fill="#ffffff"/><polygon points="17.33,24.08 17.68,25.15 18.81,25.15 17.90,25.81 18.24,26.88 17.33,26.22 16.42,26.88 16.77,25.81 15.86,25.15 16.99,25.15" fill="#ffffff"/><polygon points="26.00,24.08 26.35,25.15 27.47,25.15 26.56,25.81 26.91,26.88 26.00,26.22 25.09,26.88 25.44,25.81 24.53,25.15 25.65,25.15" fill="#ffffff"/><polygon points="34.67,24.08 35.01,25.15 36.14,25.15 35.23,25.81 35.58,26.88 34.67,26.22 33.76,26.88 34.10,25.81 33.19,25.15 34.32,25.15" fill="#ffffff"/><polygon points="43.33,24.08 43.68,25.15 44.81,25.15 43.90,25.81 44.24,26.88 43.33,26.22 42.42,26.88 42.77,25.81 41.86,25.15 42.99,25.15" fill="#ffffff"/><polygon points="4.33,31.40 4.68,32.47 5.81,32.47 4.90,33.14 5.24,34.21 4.33,33.55 3.42,34.21 3.77,33.14 2.86,32.47 3.99,32.47" fill="#ffffff"/><polygon points="13.00,31.40 13.35,32.47 14.47,32.47 13.56,33.14 13.91,34.21 13.00,33.55 12.09,34.21 12.44,33.14 11.53,32.47 12.65,32.47" fill="#ffffff"/><polygon points="21.67,31.40 22.01,32.47 23.14,32.47 22.23,33.14 22.58,34.21 21.67,33.55 20.76,34.21 21.10,33.14 20.19,32.47 21.32,32.47" fill="#ffffff"/><polygon points="30.33,31.40 30.68,32.47 31.81,32.47 30.90,33.14 31.24,34.21 30.33,33.55 29.42,34.21 29.77,33.14 28.86,32.47 29.99,32.47" fill="#ffffff"/><polygon points="39.00,31.40 39.35,32.47 40.47,32.47 39.56,33.14 39.91,34.21 39.00,33.55 38.09,34.21 38.44,33.14 37.53,32.47 38.65,32.47" fill="#ffffff"/><polygon points="47.67,31.40 48.01,32.47 49.14,32.47 48.23,33.14 48.58,34.21 47.67,33.55 46.76,34.21 47.10,33.14 46.19,32.47 47.32,32.47" fill="#ffffff"/></pattern>
+            <filter id="doeGlow" x="-20%" y="-40%" width="140%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="#22c55e" flood-opacity="0.75"/></filter>
+          </defs>
+          <text x="0" y="40" class="brand-word doe-word" filter="url(#doeGlow)">DOE</text>
+          
+          <text x="84" y="40" class="brand-word nation-word" fill="url(#flagPattern)">Nation</text><text x="84" y="40" class="brand-word nation-outline" aria-hidden="true">Nation</text>
+        </svg>
+      </h1>
+      </div>
+      <button class="share" id="shareBtn" type="button">Share this page QR</button>
+    </div>
+  </header>
+  <p class="accepts">I accept all crypto listed below.</p>
+
+  <nav class="pills" id="pills" role="tablist" aria-label="Networks"></nav>
+
+  <section class="card" id="card" aria-live="polite">
+    <div class="net-row"><span class="dot"></span><span class="net-name" id="netName"></span><span class="badge" id="badge" hidden></span></div>
+    <div class="network" id="network"></div>
+    <div class="tokens" id="tokens" aria-label="Accepted tokens"></div>
+    <div class="qr" id="qr"></div>
+    <div class="addr" id="addr"></div>
+    <div class="tip" id="tipBox">
+      <p class="tip-title" id="tipTitle">Add a Tip <span style="font-weight:500;text-transform:none;letter-spacing:0">(optional)</span></p>
+      <div class="tip-row" role="group" aria-labelledby="tipTitle">
+        <button class="tip-btn" type="button" data-tip="5" aria-pressed="false">$5</button>
+        <button class="tip-btn" type="button" data-tip="10" aria-pressed="false">$10</button>
+        <button class="tip-btn" type="button" data-tip="20" aria-pressed="false">$20</button>
+      </div>
+      <p class="tip-summary" id="tipSummary" aria-live="polite"></p>
+    </div>
+    <button class="copy" id="copyBtn" type="button">Copy Address</button>
+    <p class="warning" id="warning"></p>
+  </section>
+
+  <details id="allDetails">
+    <summary>View all 10 networks</summary>
+    <div class="all" id="all"></div>
+  </details>
+
+  <footer>
+    Read-only public front-door addresses · Verify the first &amp; last 4 characters before sending.
+    <button class="share" id="shareBtn2" type="button">Share this page QR</button>
+  </footer>
+</main>
+
+<dialog id="shareDlg" aria-labelledby="shareTitle">
+  <h2 id="shareTitle">Share this page</h2>
+  <div class="qr" id="pageQr"></div>
+  <div class="url" id="pageUrl"></div>
+  <button class="copy" id="copyLink" type="button">Copy Link</button>
+  <button class="close" id="closeDlg" type="button">Close</button>
+</dialog>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script id="fallback-config" type="application/json">
+{
+  "_comment": "DOE Nation public front-door receive addresses. Public addresses only — never keys, seeds, or private wallet addresses.",
+  "preview": false,
+  "pageUrl": "https://mrbooyaka.github.io/receive/",
+  "networks": [
+    {
+      "id": "bitcoin",
+      "pill": "Bitcoin",
+      "name": "Bitcoin",
+      "network": "Bitcoin Mainnet (SegWit)",
+      "accepted": [
+        "BTC"
+      ],
+      "address": "bc1q5rvyxjz7mj6pmnddsrcylae0zcllrzdf0htp9d",
+      "warning": "Send only Bitcoin (BTC) on the Bitcoin mainnet."
+    },
+    {
+      "id": "cardano",
+      "pill": "Cardano",
+      "name": "Cardano",
+      "network": "Cardano Mainnet",
+      "accepted": [
+        "ADA",
+        "USDM"
+      ],
+      "address": "addr1qxjz0gtfvxdynzsu26l4pqujxjeh54lhu36fw0e6yxpnhddmlanq7c27m50hsjjntg93jhxp46w8dxsjzjtt3naumprsws97u3",
+      "warning": "Send only Cardano mainnet native assets (ADA, USDM)."
+    },
+    {
+      "id": "solana",
+      "pill": "Solana",
+      "name": "Solana",
+      "network": "Solana Mainnet",
+      "accepted": [
+        "SOL",
+        "USDC",
+        "PYUSD"
+      ],
+      "address": "4BVRqjFd87UkHqDC3TFSNBCJe5D1aeWD7nJEv4rBomnD",
+      "warning": "Send only Solana SPL / Token-2022 assets (SOL, USDC, PYUSD)."
+    },
+    {
+      "id": "arbitrum",
+      "pill": "Arbitrum",
+      "name": "Arbitrum",
+      "network": "Arbitrum One",
+      "accepted": [
+        "USDC",
+        "ETH"
+      ],
+      "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
+      "warning": "Send only on Arbitrum One (USDC, ETH). Do not use Ethereum mainnet or other networks."
+    },
+    {
+      "id": "base",
+      "pill": "Base",
+      "name": "Base",
+      "network": "Base Mainnet",
+      "accepted": [
+        "USDC",
+        "ETH"
+      ],
+      "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
+      "warning": "Send only on Base (USDC, ETH). Do not use Ethereum mainnet or other networks."
+    },
+    {
+      "id": "avalanche",
+      "pill": "Avalanche",
+      "name": "Avalanche",
+      "network": "Avalanche C-Chain",
+      "accepted": [
+        "AVAX",
+        "USDC"
+      ],
+      "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
+      "warning": "Send only on Avalanche C-Chain (AVAX, USDC). Do not use the X-Chain or P-Chain."
+    },
+    {
+      "id": "bnb",
+      "pill": "BNB Chain",
+      "name": "BNB Chain",
+      "network": "BNB Smart Chain (BEP-20)",
+      "accepted": [
+        "BNB",
+        "USDC"
+      ],
+      "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
+      "warning": "Send only on BNB Smart Chain (BEP-20) (BNB, USDC). Do not use BNB Beacon Chain."
+    },
+    {
+      "id": "zcash",
+      "pill": "Zcash",
+      "name": "Zcash",
+      "network": "Zcash Shielded (Unified)",
+      "accepted": [
+        "ZEC"
+      ],
+      "badge": "Private Balance",
+      "address": "u1d3vzz26h4sa5kvclednhsy4dqp8qnlulshyyfk6krqcvhdtua9y2ss2ed9pqtka8l9m53u27y9dmzqzn7nqcm6r4c8y37a52z5xvgmgz",
+      "warning": "Shielded unified address — balance and history stay private on-chain. Send ZEC from a wallet that supports unified addresses."
+    },
+    {
+      "id": "xrpl",
+      "pill": "XRPL",
+      "name": "XRPL",
+      "network": "XRP Ledger",
+      "accepted": [
+        "XRP"
+      ],
+      "address": "rwaAL3GwJoRojtwYTAHr3NPfBnThcQU5yJ",
+      "warning": "Send only XRP on the XRP Ledger. No destination tag required."
+    },
+    {
+      "id": "stellar",
+      "pill": "Stellar",
+      "name": "Stellar",
+      "network": "Stellar Mainnet",
+      "accepted": [
+        "XLM",
+        "USDC"
+      ],
+      "address": "GAWQHAGSFIMJGBQASG6VLRHZKWWJWCBIYRZVEUZVQEVUN3RSOLMGUFEP",
+      "warning": "Send only Stellar mainnet assets (XLM, USDC). No memo required."
+    }
+  ]
+}
+</script>
+<script src="qrcode.js"></script>
+<script>
+(function () {
+  "use strict";
+  var cfg = JSON.parse(document.getElementById("fallback-config").textContent);
+  var nets = [], active = 0;
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function qrSvg(text, label) {
+    var qr = qrcode(0, "M");
+    qr.addData(text);
+    qr.make();
+    var holder = document.createElement("div");
+    holder.innerHTML = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+    var svg = holder.querySelector("svg");
+    if (svg) { svg.setAttribute("role", "img"); svg.setAttribute("aria-label", label || "QR code"); svg.removeAttribute("width"); svg.removeAttribute("height"); }
+    return svg || holder;
+  }
+
+  function copyText(text, btn, doneLabel, resetLabel) {
+    function done() {
+      btn.textContent = doneLabel; btn.classList.add("done");
+      $("live").textContent = doneLabel;
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { btn.textContent = resetLabel; btn.classList.remove("done"); }, 2000);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+
+  function renderPills() {
+    var p = $("pills"); p.textContent = "";
+    nets.forEach(function (n, i) {
+      var b = el("button", "pill", n.pill);
+      b.type = "button"; b.setAttribute("role", "tab"); b.dataset.id = n.id;
+      b.setAttribute("aria-selected", i === active ? "true" : "false");
+      b.addEventListener("click", function () { select(i, false); });
+      p.appendChild(b);
+    });
+  }
+
+  function renderCard() {
+    var n = nets[active];
+    $("netName").textContent = n.name;
+    $("network").textContent = n.network;
+    var badge = $("badge");
+    if (n.badge) { badge.hidden = false; badge.textContent = n.badge; } else { badge.hidden = true; }
+    var t = $("tokens"); t.textContent = "";
+    (n.accepted || []).forEach(function (a) { t.appendChild(el("span", "tok", a)); });
+    var q = $("qr"); q.textContent = "";
+    q.appendChild(qrSvg(n.address, n.name + " address QR code"));
+    $("addr").textContent = n.address;
+    var cb = $("copyBtn"); cb.textContent = "Copy Address"; cb.classList.remove("done");
+    $("warning").textContent = "⚠ " + n.warning;
+    Array.prototype.forEach.call($("pills").children, function (b, i) { b.setAttribute("aria-selected", i === active ? "true" : "false"); });
+  }
+
+  function renderAll() {
+    var a = $("all"); a.textContent = "";
+    nets.forEach(function (n, i) {
+      var row = el("div", "row");
+      var main = el("div", "row-main");
+      main.appendChild(el("div", "row-name", n.pill + (n.badge ? " · " + n.badge : "")));
+      main.appendChild(el("div", "row-net", n.network));
+      main.appendChild(el("div", "row-addr", n.address));
+      row.appendChild(main);
+      var qb = el("button", "mini", "QR"); qb.type = "button"; qb.setAttribute("aria-label", "Show " + n.name + " QR code");
+      qb.addEventListener("click", function () { select(i, false); $("card").scrollIntoView({ behavior: "smooth", block: "start" }); });
+      var cb = el("button", "mini", "Copy"); cb.type = "button"; cb.setAttribute("aria-label", "Copy " + n.name + " address");
+      cb.addEventListener("click", function () { copyText(n.address, cb, "Copied ✓", "Copy"); });
+      row.appendChild(qb); row.appendChild(cb);
+      a.appendChild(row);
+    });
+  }
+
+  function select(i, fromHash) {
+    active = i; renderCard();
+    if (!fromHash && history.replaceState) history.replaceState(null, "", "#" + nets[i].id);
+  }
+
+  function indexFromHash() {
+    var h = (location.hash || "").replace("#", "").toLowerCase();
+    for (var i = 0; i < nets.length; i++) if (nets[i].id === h) return i;
+    return 0;
+  }
+
+  function apply(c) {
+    cfg = c; nets = c.networks || [];
+      active = indexFromHash();
+    renderPills(); renderCard(); renderAll();
+    var url = c.pageUrl || (location.origin + location.pathname);
+    $("pageUrl").textContent = url;
+    var pq = $("pageQr"); pq.textContent = ""; pq.appendChild(qrSvg(url, "QR code for this page"));
+    $("copyLink").onclick = function () { copyText(url, $("copyLink"), "Copied ✓", "Copy Link"); };
+  }
+
+  $("copyBtn").addEventListener("click", function () { copyText(nets[active].address, $("copyBtn"), "Copied ✓", "Copy Address"); });
+  var tipSel = null;
+  function renderTip() {
+    Array.prototype.forEach.call(document.querySelectorAll(".tip-btn"), function (b) { b.setAttribute("aria-pressed", String(tipSel !== null && b.dataset.tip === tipSel)); });
+    $("tipSummary").textContent = tipSel === null ? "" : "Selected tip: $" + tipSel;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".tip-btn"), function (b) {
+    b.addEventListener("click", function () { tipSel = (tipSel === b.dataset.tip) ? null : b.dataset.tip; renderTip(); });
+  });
+  function openShare() { var d = $("shareDlg"); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
+  $("shareBtn").addEventListener("click", openShare);
+  $("shareBtn2").addEventListener("click", openShare);
+  $("closeDlg").addEventListener("click", function () { $("shareDlg").close(); });
+  window.addEventListener("hashchange", function () { if (nets.length) select(indexFromHash(), true); });
+
+  apply(cfg);
+  if (location.protocol !== "file:" && window.fetch) {
+    fetch("addresses.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j && Array.isArray(j.networks) && j.networks.length) apply(j);
+    }).catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
