@@ -185,10 +185,46 @@
 
 <script id="fallback-config" type="application/json">
 {
-  "_comment": "DOE Nation public front-door receive addresses. Public addresses only — never keys, seeds, or private wallet addresses.",
+  "_comment": "DOE Nation public front-door receive addresses. Public addresses only \u2014 never keys, seeds, or private wallet addresses.",
   "preview": false,
   "pageUrl": "https://mrbooyaka.github.io/receive/",
   "networks": [
+    {
+      "id": "arbitrum",
+      "pill": "Arbitrum",
+      "name": "Arbitrum",
+      "network": "Arbitrum One",
+      "accepted": [
+        "USDC",
+        "ETH"
+      ],
+      "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
+      "warning": "Send only on Arbitrum One (USDC, ETH). Do not use Ethereum mainnet or other networks."
+    },
+    {
+      "id": "avalanche",
+      "pill": "Avalanche",
+      "name": "Avalanche",
+      "network": "Avalanche C-Chain",
+      "accepted": [
+        "AVAX",
+        "USDC"
+      ],
+      "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
+      "warning": "Send only on Avalanche C-Chain (AVAX, USDC). Do not use the X-Chain or P-Chain."
+    },
+    {
+      "id": "base",
+      "pill": "Base",
+      "name": "Base",
+      "network": "Base Mainnet",
+      "accepted": [
+        "USDC",
+        "ETH"
+      ],
+      "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
+      "warning": "Send only on Base (USDC, ETH). Do not use Ethereum mainnet or other networks."
+    },
     {
       "id": "bitcoin",
       "pill": "Bitcoin",
@@ -199,6 +235,18 @@
       ],
       "address": "bc1q5rvyxjz7mj6pmnddsrcylae0zcllrzdf0htp9d",
       "warning": "Send only Bitcoin (BTC) on the Bitcoin mainnet."
+    },
+    {
+      "id": "bnb",
+      "pill": "BNB Chain",
+      "name": "BNB Chain",
+      "network": "BNB Smart Chain (BEP-20)",
+      "accepted": [
+        "BNB",
+        "USDC"
+      ],
+      "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
+      "warning": "Send only on BNB Smart Chain (BEP-20) (BNB, USDC). Do not use BNB Beacon Chain."
     },
     {
       "id": "cardano",
@@ -226,64 +274,16 @@
       "warning": "Send only Solana SPL / Token-2022 assets (SOL, USDC, PYUSD)."
     },
     {
-      "id": "arbitrum",
-      "pill": "Arbitrum",
-      "name": "Arbitrum",
-      "network": "Arbitrum One",
+      "id": "stellar",
+      "pill": "Stellar",
+      "name": "Stellar",
+      "network": "Stellar Mainnet",
       "accepted": [
-        "USDC",
-        "ETH"
-      ],
-      "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
-      "warning": "Send only on Arbitrum One (USDC, ETH). Do not use Ethereum mainnet or other networks."
-    },
-    {
-      "id": "base",
-      "pill": "Base",
-      "name": "Base",
-      "network": "Base Mainnet",
-      "accepted": [
-        "USDC",
-        "ETH"
-      ],
-      "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
-      "warning": "Send only on Base (USDC, ETH). Do not use Ethereum mainnet or other networks."
-    },
-    {
-      "id": "avalanche",
-      "pill": "Avalanche",
-      "name": "Avalanche",
-      "network": "Avalanche C-Chain",
-      "accepted": [
-        "AVAX",
+        "XLM",
         "USDC"
       ],
-      "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
-      "warning": "Send only on Avalanche C-Chain (AVAX, USDC). Do not use the X-Chain or P-Chain."
-    },
-    {
-      "id": "bnb",
-      "pill": "BNB Chain",
-      "name": "BNB Chain",
-      "network": "BNB Smart Chain (BEP-20)",
-      "accepted": [
-        "BNB",
-        "USDC"
-      ],
-      "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
-      "warning": "Send only on BNB Smart Chain (BEP-20) (BNB, USDC). Do not use BNB Beacon Chain."
-    },
-    {
-      "id": "zcash",
-      "pill": "Zcash",
-      "name": "Zcash",
-      "network": "Zcash Shielded (Unified)",
-      "accepted": [
-        "ZEC"
-      ],
-      "badge": "Private Balance",
-      "address": "u1d3vzz26h4sa5kvclednhsy4dqp8qnlulshyyfk6krqcvhdtua9y2ss2ed9pqtka8l9m53u27y9dmzqzn7nqcm6r4c8y37a52z5xvgmgz",
-      "warning": "Shielded unified address — balance and history stay private on-chain. Send ZEC from a wallet that supports unified addresses."
+      "address": "GAWQHAGSFIMJGBQASG6VLRHZKWWJWCBIYRZVEUZVQEVUN3RSOLMGUFEP",
+      "warning": "Send only Stellar mainnet assets (XLM, USDC). No memo required."
     },
     {
       "id": "xrpl",
@@ -297,16 +297,16 @@
       "warning": "Send only XRP on the XRP Ledger. No destination tag required."
     },
     {
-      "id": "stellar",
-      "pill": "Stellar",
-      "name": "Stellar",
-      "network": "Stellar Mainnet",
+      "id": "zcash",
+      "pill": "Zcash",
+      "name": "Zcash",
+      "network": "Zcash Shielded (Unified)",
       "accepted": [
-        "XLM",
-        "USDC"
+        "ZEC"
       ],
-      "address": "GAWQHAGSFIMJGBQASG6VLRHZKWWJWCBIYRZVEUZVQEVUN3RSOLMGUFEP",
-      "warning": "Send only Stellar mainnet assets (XLM, USDC). No memo required."
+      "badge": "Private Balance",
+      "address": "u1d3vzz26h4sa5kvclednhsy4dqp8qnlulshyyfk6krqcvhdtua9y2ss2ed9pqtka8l9m53u27y9dmzqzn7nqcm6r4c8y37a52z5xvgmgz",
+      "warning": "Shielded unified address \u2014 balance and history stay private on-chain. Send ZEC from a wallet that supports unified addresses."
     }
   ]
 }
