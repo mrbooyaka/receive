@@ -32,6 +32,11 @@
   .tip-row { display:flex; gap:8px; }
   .tip-btn { flex:1; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:10px 0; font-size:15px; font-weight:700; cursor:pointer; }
   .tip-btn[aria-pressed="true"] { color:#04121a; background:linear-gradient(90deg,var(--cyan),var(--emerald)); border-color:transparent; }
+  .tip-custom-wrap { display:flex; align-items:center; gap:6px; margin-top:8px; background:var(--card); border:1px solid var(--cyan); border-radius:10px; padding:8px 12px; }
+  .tip-custom-wrap[hidden] { display:none; }
+  .tip-custom-prefix { color:var(--muted); font-size:15px; font-weight:700; }
+  .tip-custom-input { flex:1; min-width:0; background:transparent; border:0; outline:none; color:var(--text); font-size:15px; font-weight:600; font-family:inherit; }
+  .tip-custom-input::placeholder { color:var(--muted); font-weight:500; }
   .tip-summary { margin:9px 0 0; font-size:13.5px; font-weight:600; color:var(--emerald); min-height:1.2em; }
   .tip-summary:empty { display:none; }
   .brand-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
@@ -117,6 +122,11 @@
         <button class="tip-btn" type="button" data-tip="5" aria-pressed="false">$5</button>
         <button class="tip-btn" type="button" data-tip="10" aria-pressed="false">$10</button>
         <button class="tip-btn" type="button" data-tip="20" aria-pressed="false">$20</button>
+        <button class="tip-btn" type="button" data-tip="custom" aria-pressed="false">Custom</button>
+      </div>
+      <div class="tip-custom-wrap" id="tipCustomWrap" hidden>
+        <span class="tip-custom-prefix">$</span>
+        <input class="tip-custom-input" id="tipCustomInput" type="number" inputmode="decimal" min="0.01" step="any" placeholder="Enter custom amount" aria-label="Custom tip amount in USD">
       </div>
       <p class="tip-summary" id="tipSummary" aria-live="polite"></p>
     </div>
@@ -380,13 +390,32 @@
 
   $("copyBtn").addEventListener("click", function () { copyText(nets[active].address, $("copyBtn"), "Copied ✓", "Copy Address"); });
   var tipSel = null;
+  function formatUsd(raw) {
+    var n = parseFloat(raw);
+    if (!isFinite(n) || n <= 0) return "";
+    return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.00$/, "");
+  }
   function renderTip() {
     Array.prototype.forEach.call(document.querySelectorAll(".tip-btn"), function (b) { b.setAttribute("aria-pressed", String(tipSel !== null && b.dataset.tip === tipSel)); });
-    $("tipSummary").textContent = tipSel === null ? "" : "Selected tip: $" + tipSel;
+    var isCustom = tipSel === "custom";
+    $("tipCustomWrap").hidden = !isCustom;
+    if (tipSel === null) {
+      $("tipSummary").textContent = "";
+    } else if (isCustom) {
+      var val = formatUsd($("tipCustomInput").value);
+      $("tipSummary").textContent = val ? "Selected tip: $" + val : "";
+    } else {
+      $("tipSummary").textContent = "Selected tip: $" + tipSel;
+    }
   }
   Array.prototype.forEach.call(document.querySelectorAll(".tip-btn"), function (b) {
-    b.addEventListener("click", function () { tipSel = (tipSel === b.dataset.tip) ? null : b.dataset.tip; renderTip(); });
+    b.addEventListener("click", function () {
+      tipSel = (tipSel === b.dataset.tip) ? null : b.dataset.tip;
+      renderTip();
+      if (tipSel === "custom") { $("tipCustomInput").focus(); }
+    });
   });
+  $("tipCustomInput").addEventListener("input", renderTip);
   function openShare() { var d = $("shareDlg"); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
   $("shareBtn").addEventListener("click", openShare);
   $("shareBtn2").addEventListener("click", openShare);
