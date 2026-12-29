@@ -10,10 +10,11 @@
       "network": "Arbitrum One",
       "accepted": [
         "USDC",
+        "USDT",
         "ETH"
       ],
       "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
-      "warning": "Send only on Arbitrum One (USDC, ETH). Do not use Ethereum mainnet or other networks."
+      "warning": "Send only on Arbitrum One (USDC, USDT, ETH). Do not use Ethereum mainnet or other networks."
     },
     {
       "id": "avalanche",
@@ -22,10 +23,11 @@
       "network": "Avalanche C-Chain",
       "accepted": [
         "AVAX",
-        "USDC"
+        "USDC",
+        "USDT"
       ],
       "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
-      "warning": "Send only on Avalanche C-Chain (AVAX, USDC). Do not use the X-Chain or P-Chain."
+      "warning": "Send only on Avalanche C-Chain (AVAX, USDC, USDT). Do not use the X-Chain or P-Chain."
     },
     {
       "id": "base",
@@ -57,10 +59,11 @@
       "network": "BNB Smart Chain (BEP-20)",
       "accepted": [
         "BNB",
-        "USDC"
+        "USDC",
+        "USDT"
       ],
       "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
-      "warning": "Send only on BNB Smart Chain (BEP-20) (BNB, USDC). Do not use BNB Beacon Chain."
+      "warning": "Send only on BNB Smart Chain (BEP-20) (BNB, USDC, USDT). Do not use BNB Beacon Chain."
     },
     {
       "id": "cardano",
@@ -82,10 +85,11 @@
       "accepted": [
         "SOL",
         "USDC",
+        "USDT",
         "PYUSD"
       ],
       "address": "4BVRqjFd87UkHqDC3TFSNBCJe5D1aeWD7nJEv4rBomnD",
-      "warning": "Send only Solana SPL / Token-2022 assets (SOL, USDC, PYUSD)."
+      "warning": "Send only Solana SPL / Token-2022 assets (SOL, USDC, USDT, PYUSD)."
     },
     {
       "id": "stellar",

@@ -26,7 +26,11 @@
   .thanks { margin:0 0 2px; line-height:1.1; display:flex; align-items:baseline; gap:7px; }
   .thanks-small { font-size:12px; color:var(--muted); font-weight:500; letter-spacing:.01em; }
   header { display:block; margin-bottom:10px; }
-  .accepts { margin:0 0 14px; font-size:15px; font-weight:600; color:var(--text); letter-spacing:.005em; }
+  .accepts { margin:0 0 12px; font-size:15px; font-weight:600; color:var(--text); letter-spacing:.005em; }
+  .stables { display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin:0 0 12px; }
+  .stables-lbl { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-right:2px; }
+  .stable-btn { border:1px solid rgba(52,211,153,.35); background:rgba(52,211,153,.08); color:var(--emerald); border-radius:999px; padding:6px 12px; font-size:13px; font-weight:700; cursor:pointer; }
+  .stable-btn[aria-pressed="true"] { color:#04121a; background:linear-gradient(90deg,var(--emerald),var(--cyan)); border-color:transparent; }
   .tip { margin:16px 0 12px; padding:12px; background:var(--card2); border:1px solid var(--border); border-radius:14px; text-align:left; }
   .tip-title { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 0 8px; }
   .tip-row { display:flex; gap:8px; }
@@ -124,6 +128,14 @@
   </header>
   <p class="accepts">I accept all crypto listed below.</p>
 
+  <div class="stables" id="stables" role="group" aria-label="Quick-send stablecoins">
+    <span class="stables-lbl">Stablecoins</span>
+    <button class="stable-btn" type="button" data-stable="USDC" data-net="base" aria-pressed="false">USDC</button>
+    <button class="stable-btn" type="button" data-stable="USDT" data-net="arbitrum" aria-pressed="false">USDT</button>
+    <button class="stable-btn" type="button" data-stable="USDM" data-net="cardano" aria-pressed="false">USDM</button>
+    <button class="stable-btn" type="button" data-stable="PYUSD" data-net="solana" aria-pressed="false">PYUSD</button>
+  </div>
+
   <nav class="pills" id="pills" role="tablist" aria-label="Networks"></nav>
 
   <section class="card" id="card" aria-live="polite">
@@ -196,10 +208,11 @@
       "network": "Arbitrum One",
       "accepted": [
         "USDC",
+        "USDT",
         "ETH"
       ],
       "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
-      "warning": "Send only on Arbitrum One (USDC, ETH). Do not use Ethereum mainnet or other networks."
+      "warning": "Send only on Arbitrum One (USDC, USDT, ETH). Do not use Ethereum mainnet or other networks."
     },
     {
       "id": "avalanche",
@@ -208,10 +221,11 @@
       "network": "Avalanche C-Chain",
       "accepted": [
         "AVAX",
-        "USDC"
+        "USDC",
+        "USDT"
       ],
       "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
-      "warning": "Send only on Avalanche C-Chain (AVAX, USDC). Do not use the X-Chain or P-Chain."
+      "warning": "Send only on Avalanche C-Chain (AVAX, USDC, USDT). Do not use the X-Chain or P-Chain."
     },
     {
       "id": "base",
@@ -243,10 +257,11 @@
       "network": "BNB Smart Chain (BEP-20)",
       "accepted": [
         "BNB",
-        "USDC"
+        "USDC",
+        "USDT"
       ],
       "address": "0x0E8d83bD8AB0D62a473d2929B883ab751Caa7991",
-      "warning": "Send only on BNB Smart Chain (BEP-20) (BNB, USDC). Do not use BNB Beacon Chain."
+      "warning": "Send only on BNB Smart Chain (BEP-20) (BNB, USDC, USDT). Do not use BNB Beacon Chain."
     },
     {
       "id": "cardano",
@@ -268,10 +283,11 @@
       "accepted": [
         "SOL",
         "USDC",
+        "USDT",
         "PYUSD"
       ],
       "address": "4BVRqjFd87UkHqDC3TFSNBCJe5D1aeWD7nJEv4rBomnD",
-      "warning": "Send only Solana SPL / Token-2022 assets (SOL, USDC, PYUSD)."
+      "warning": "Send only Solana SPL / Token-2022 assets (SOL, USDC, USDT, PYUSD)."
     },
     {
       "id": "stellar",
@@ -445,6 +461,27 @@
     });
   });
   $("tipCustomInput").addEventListener("input", renderTip);
+
+  var stableSel = null;
+  function renderStableButtons() {
+    Array.prototype.forEach.call(document.querySelectorAll(".stable-btn"), function (b) {
+      var match = stableSel === b.dataset.stable && nets[active] && nets[active].id === b.dataset.net;
+      b.setAttribute("aria-pressed", String(Boolean(match)));
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".stable-btn"), function (b) {
+    b.addEventListener("click", function () {
+      stableSel = b.dataset.stable;
+      var idx = nets.findIndex(function (n) { return n.id === b.dataset.net; });
+      if (idx >= 0) select(idx, false);
+      renderStableButtons();
+    });
+  });
+  var origSelect = select;
+  select = function (i, fromHash) {
+    origSelect(i, fromHash);
+    renderStableButtons();
+  };
 
   var NOTE_ENDPOINT = "https://doe-nation-notes.mrbooyaka.workers.dev";
   function currentTipLabel() {
