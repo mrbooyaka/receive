@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0b0f17">
 <link rel="icon" href="data:,">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://doe-nation-notes.mrbooyaka.workers.dev; base-uri 'none'; form-action 'none'">
 <title>DOE Nation</title>
 <style>
   :root { --bg:#0b0f17; --card:#111827; --card2:#0f1623; --border:#1f2a3a; --text:#e6edf6; --muted:#8b98ab; --cyan:#22d3ee; --emerald:#34d399; --warn:#fbbf24; }
@@ -39,6 +39,22 @@
   .tip-custom-input::placeholder { color:var(--muted); font-weight:500; }
   .tip-summary { margin:9px 0 0; font-size:13.5px; font-weight:600; color:var(--emerald); min-height:1.2em; }
   .tip-summary:empty { display:none; }
+  .note-card { margin-top:14px; background:var(--card); border:1px solid var(--border); border-radius:18px; padding:16px; }
+  .note-title { font-size:14px; font-weight:700; margin:0 0 4px; color:var(--text); }
+  .note-sub { font-size:12.5px; color:var(--muted); margin:0 0 12px; }
+  .note-field { width:100%; background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:10px 12px; color:var(--text); font-size:14px; font-family:inherit; outline:none; margin-bottom:9px; }
+  .note-field:focus { border-color:var(--cyan); }
+  .note-field::placeholder { color:var(--muted); }
+  textarea.note-field { min-height:84px; resize:vertical; }
+  .note-hp { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; pointer-events:none; }
+  .note-foot { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .note-count { font-size:12px; color:var(--muted); }
+  .note-send { border:0; border-radius:10px; padding:10px 16px; font-size:14px; font-weight:700; color:#04121a; background:linear-gradient(90deg,var(--cyan),var(--emerald)); cursor:pointer; }
+  .note-send:disabled { opacity:.55; cursor:default; }
+  .note-status { margin:10px 0 0; font-size:13px; font-weight:600; min-height:1.2em; }
+  .note-status:empty { display:none; }
+  .note-status.ok { color:var(--emerald); }
+  .note-status.err { color:var(--warn); }
   .brand-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
   .thanks { flex-wrap:nowrap; }
   .sub { color:var(--muted); font-size:14px; margin:4px 0 0; }
@@ -132,6 +148,19 @@
     </div>
     <button class="copy" id="copyBtn" type="button">Copy Address</button>
     <p class="warning" id="warning"></p>
+  </section>
+
+  <section class="note-card" id="noteCard" aria-labelledby="noteTitle">
+    <h2 class="note-title" id="noteTitle">Leave a Private Note <span style="font-weight:500;color:var(--muted)">(optional)</span></h2>
+    <p class="note-sub">Messages go privately to Cliff and are never posted publicly.</p>
+    <input class="note-field" id="noteName" type="text" maxlength="60" autocomplete="name" placeholder="Your name or handle (optional)" aria-label="Your name or handle">
+    <textarea class="note-field" id="noteMsg" maxlength="500" placeholder="Write a quick note..." aria-label="Private message"></textarea>
+    <input class="note-hp" id="noteWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="note-foot">
+      <span class="note-count" id="noteCount">0 / 500</span>
+      <button class="note-send" id="noteSend" type="button">Send Private Note</button>
+    </div>
+    <p class="note-status" id="noteStatus" aria-live="polite"></p>
   </section>
 
   <details id="allDetails">
@@ -416,6 +445,64 @@
     });
   });
   $("tipCustomInput").addEventListener("input", renderTip);
+
+  var NOTE_ENDPOINT = "https://doe-nation-notes.mrbooyaka.workers.dev";
+  function currentTipLabel() {
+    if (tipSel === null) return "";
+    if (tipSel === "custom") {
+      var v = formatUsd($("tipCustomInput").value);
+      return v ? "$" + v : "";
+    }
+    return "$" + tipSel;
+  }
+  $("noteMsg").addEventListener("input", function () {
+    $("noteCount").textContent = $("noteMsg").value.length + " / 500";
+  });
+  $("noteSend").addEventListener("click", function () {
+    var msg = $("noteMsg").value.trim();
+    var status = $("noteStatus");
+    if (!msg) {
+      status.className = "note-status err";
+      status.textContent = "Please write a message first.";
+      $("noteMsg").focus();
+      return;
+    }
+    var btn = $("noteSend");
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+    status.className = "note-status";
+    status.textContent = "";
+    var payload = {
+      name: $("noteName").value.trim(),
+      message: msg,
+      network: nets[active] ? nets[active].name : "",
+      tip: currentTipLabel(),
+      website: $("noteWebsite").value
+    };
+    fetch(NOTE_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.json().catch(function () { return { ok: false }; }).then(function (j) { return { ok: r.ok && j.ok, error: j.error }; });
+    }).then(function (res) {
+      if (res.ok) {
+        $("noteMsg").value = "";
+        $("noteCount").textContent = "0 / 500";
+        status.className = "note-status ok";
+        status.textContent = "Sent privately — thank you!";
+      } else {
+        status.className = "note-status err";
+        status.textContent = res.error || "Could not send right now. Please try again.";
+      }
+    }).catch(function () {
+      status.className = "note-status err";
+      status.textContent = "Could not send right now. Please try again.";
+    }).finally(function () {
+      btn.disabled = false;
+      btn.textContent = "Send Private Note";
+    });
+  });
   function openShare() { var d = $("shareDlg"); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }
   $("shareBtn").addEventListener("click", openShare);
   $("shareBtn2").addEventListener("click", openShare);
