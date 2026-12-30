@@ -33,7 +33,7 @@
   .stable-btn[aria-pressed="true"] { color:#04121a; background:linear-gradient(90deg,var(--emerald),var(--cyan)); border-color:transparent; }
   .tip { margin:16px 0 12px; padding:12px; background:var(--card2); border:1px solid var(--border); border-radius:14px; text-align:left; }
   .tip-title { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 0 8px; }
-  .tip-row { display:flex; gap:8px; }
+  .tip-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
   .tip-btn { flex:1; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:10px; padding:10px 0; font-size:15px; font-weight:700; cursor:pointer; }
   .tip-btn[aria-pressed="true"] { color:#04121a; background:linear-gradient(90deg,var(--cyan),var(--emerald)); border-color:transparent; }
   .tip-custom-wrap { display:flex; align-items:center; gap:6px; margin-top:8px; background:var(--card); border:1px solid var(--cyan); border-radius:10px; padding:8px 12px; }
@@ -149,6 +149,8 @@
         <button class="tip-btn" type="button" data-tip="5" aria-pressed="false">$5</button>
         <button class="tip-btn" type="button" data-tip="10" aria-pressed="false">$10</button>
         <button class="tip-btn" type="button" data-tip="20" aria-pressed="false">$20</button>
+        <button class="tip-btn" type="button" data-tip="50" aria-pressed="false">$50</button>
+        <button class="tip-btn" type="button" data-tip="100" aria-pressed="false">$100</button>
         <button class="tip-btn" type="button" data-tip="custom" aria-pressed="false">Custom</button>
       </div>
       <div class="tip-custom-wrap" id="tipCustomWrap" hidden>
